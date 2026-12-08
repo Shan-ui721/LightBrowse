@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>标签页</title>
+<style>
+:root{ --tx:#EFF2F8; --tx2:#9AA4B6; --tx3:#5E6878;
+  --p1:#3B7BFF; --p2:#8A5BFF; }
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{
+  background:rgba(8,10,16,.90);
+  background-image:
+    radial-gradient(420px 420px at 10% 4%, rgba(59,123,255,.30), transparent 66%),
+    radial-gradient(400px 400px at 92% 16%, rgba(138,91,255,.26), transparent 64%),
+    radial-gradient(460px 460px at 48% 96%, rgba(40,200,175,.16), transparent 68%);
+  color:var(--tx);
+  font-family:-apple-system,"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  opacity:0;transition:opacity .22s;
+}
+body.on{opacity:1}
+#app{height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0)}
+
+.hd{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+  padding:22px 20px 14px}
+.hd h1{font-size:19px;font-weight:800;letter-spacing:1.4px}
+.hd h1 em{font-style:normal;font-size:12px;color:var(--tx3);font-weight:700;
+  margin-left:9px;letter-spacing:.5px}
+.hd button{border:0;background:rgba(255,255,255,.1);color:#CBD5E6;
+  font-family:inherit;font-size:13px;font-weight:750;letter-spacing:.5px;
+  padding:10px 20px;border-radius:12px}
+.hd button:active{transform:scale(.95)}
+
+.grid{flex:1;overflow-y:auto;padding:4px 16px 16px;
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start;
+  -webkit-overflow-scrolling:touch}
+
+.tab{position:relative;border-radius:18px;padding:14px 14px 15px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  transition:transform .15s,border-color .2s,background .2s;overflow:hidden;
+  min-height:112px;display:flex;flex-direction:column}
+.tab:active{transform:scale(.97)}
+.tab.on{border-color:rgba(110,150,255,.55);background:rgba(80,124,255,.16);
+  box-shadow:0 8px 26px rgba(59,123,255,.24)}
+.tab .tt{font-size:13px;font-weight:650;color:#E1E8F2;line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;word-break:break-all;padding-right:26px}
+.tab .uu{margin-top:auto;padding-top:10px;font-size:10.5px;color:var(--tx3);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.2px}
+.tab .x{position:absolute;top:9px;right:9px;width:24px;height:24px;
+  border-radius:8px;background:rgba(0,0,0,.34);color:#C8D2E4;border:0;
+  font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;
+  padding:0}
+.tab .x:active{background:rgba(255,90,90,.4)}
+.tab .badge{position:absolute;left:14px;bottom:9px;font-size:9px;font-weight:800;
+  letter-spacing:1px;color:#8FB0FF;display:none}
+.tab.on .badge{display:block}
+
+.ft{flex:0 0 auto;padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.ft button{width:100%;padding:16px 0;border:0;border-radius:16px;
+  font-family:inherit;font-size:14.5px;font-weight:750;letter-spacing:1px;color:#fff;
+  background:linear-gradient(135deg,var(--p1),var(--p2));
+  box-shadow:0 12px 30px rgba(59,123,255,.34)}
+.ft button:active{transform:scale(.975)}
+
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--tx3);
+  font-size:13px;line-height:2}
+
+.tab{animation:pop .26s cubic-bezier(.2,.9,.25,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hd">
+    <h1>标签页 <em id="cnt">0</em></h1>
+    <button id="done">完成</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="ft"><button id="add">＋ 新建标签页</button></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s);};
+var Na=window.Native||null;
+
+function esc(s){
+  return String(s).replace(/[&<>"]/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+  });
+}
+function host(u){
+  if(!u) return '新标签页';
+  if(u.indexOf('android_asset')>=0) return '主页';
+  try{
+    var m=u.match(/^[a-z]+:\/\/([^\/]+)/i);
+    return m ? m[1] : u;
+  }catch(e){ return u; }
+}
+
+function render(list){
+  var g=$('#grid');
+  g.innerHTML='';
+  $('#cnt').textContent = list.length;
+  if(!list.length){
+    g.innerHTML='<div class="empty">还没有标签页<br>点下面新建一个</div>';
+    return;
+  }
+  for(var i=0;i<list.length;i++){
+    (function(t){
+      var d=document.createElement('div');
+      d.className='tab'+(t.a?' on':'');
+      d.style.animationDelay=(i*0.03)+'s';
+      d.innerHTML='<div class="tt">'+esc(t.t||'新标签页')+'</div>'+
+        '<div class="uu">'+esc(host(t.u))+'</div>'+
+        '<span class="badge">当前</span>'+
+        '<button class="x">×</button>';
+      d.onclick=function(){ if(Na) Na.select(t.i); };
+      var x=d.querySelector('.x');
+      x.onclick=function(e){
+        e.stopPropagation();
+        if(Na) Na.close(t.i);
+      };
+      g.appendChild(d);
+    })(list[i]);
+  }
+}
+
+window.__tabs=function(json){
+  var list=[];
+  try{ list=typeof json==='string'?JSON.parse(json):json; }catch(e){ list=[]; }
+  render(list||[]);
+};
+window.__show=function(){
+  document.body.classList.add('on');
+  if(Na){ try{ window.__tabs(Na.listJson()); }catch(e){} }
+};
+
+$('#done').onclick=function(){ if(Na) Na.dismiss(); };
+$('#add').onclick=function(){ if(Na) Na.add(); };
+
+var bd=document.body;
+bd.addEventListener('touchstart',function(){});
+})();
+</script>
+</body>
+</html>

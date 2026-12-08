@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>轻浏览</title>
+<style>
+:root{
+  --tx:#EDF1F8; --tx2:#98A2B4; --tx3:#5E6878;
+  --p1:#3B7BFF; --p2:#8A5BFF;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  background:#07080B;
+  background-image:
+    radial-gradient(420px 420px at 10% 2%, rgba(59,123,255,.42), transparent 64%),
+    radial-gradient(380px 380px at 92% 12%, rgba(138,91,255,.36), transparent 62%),
+    radial-gradient(460px 460px at 20% 62%, rgba(40,200,175,.20), transparent 66%),
+    radial-gradient(430px 430px at 88% 88%, rgba(255,110,180,.18), transparent 64%);
+  background-attachment:fixed;
+  color:var(--tx);overflow-x:hidden;
+  font-family:-apple-system,"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding:0 20px 40px;
+}
+.hero{padding:52px 0 0;text-align:center}
+.hero svg{width:76px;height:76px;display:block;margin:0 auto 18px;
+  filter:drop-shadow(0 14px 34px rgba(78,110,255,.5))}
+.hero h1{
+  font-size:32px;font-weight:800;letter-spacing:6px;text-indent:6px;
+  background:linear-gradient(100deg,#fff 20%,#A8C4FF);-webkit-background-clip:text;
+  background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero .en{font-size:10px;letter-spacing:5px;text-indent:5px;color:var(--tx3);
+  font-weight:700;margin-top:8px}
+.hero .sl{font-size:14px;color:#A6B0C2;margin-top:18px;letter-spacing:1px}
+
+.search{
+  margin:34px auto 0;max-width:520px;
+  display:flex;align-items:center;height:52px;padding:0 18px;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.14);border-radius:16px;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  box-shadow:0 14px 34px rgba(0,0,0,.4);
+}
+.search input{
+  flex:1;border:0;background:transparent;outline:none;color:var(--tx);
+  font-size:15px;font-family:inherit;min-width:0;
+}
+.search input::placeholder{color:#717C8E}
+.search button{
+  flex:0 0 auto;border:0;background:linear-gradient(135deg,var(--p1),var(--p2));
+  color:#fff;font-family:inherit;font-size:13px;font-weight:750;letter-spacing:.5px;
+  padding:9px 17px;border-radius:11px;margin-left:10px;
+}
+
+.tip{font-size:11.5px;color:var(--tx3);text-align:center;margin-top:12px;letter-spacing:.4px}
+
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));
+  gap:11px;max-width:520px;margin:30px auto 0;
+}
+.site{
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  padding:16px 8px;border-radius:16px;text-decoration:none;
+  background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.1);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  transition:transform .16s,background .2s,border-color .2s;
+}
+.site:active{transform:scale(.955);background:rgba(255,255,255,.12)}
+.site .ic{
+  width:38px;height:38px;border-radius:12px;display:flex;
+  align-items:center;justify-content:center;font-size:17px;font-weight:800;
+  color:#fff;
+}
+.site .nm{font-size:11px;color:#C0C9D9;letter-spacing:.3px}
+
+.foot{margin-top:44px;text-align:center;font-size:11px;color:#3D4453;line-height:2}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <svg viewBox="0 0 128 128">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#4A86FF"/><stop offset="1" stop-color="#8A5BFF"/>
+      </linearGradient>
+    </defs>
+    <rect width="128" height="128" rx="34" fill="url(#g)"/>
+    <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round">
+      <circle cx="64" cy="64" r="30"/>
+      <path d="M42 44 L74 64 L42 84 Z" fill="#fff" stroke="none"/>
+      <path d="M64 20 L64 30 M64 98 L64 108 M20 64 L30 64 M98 64 L108 64"/>
+    </g>
+  </svg>
+  <h1>轻浏览</h1>
+  <div class="en">LIGHTBROWSE</div>
+  <p class="sl">干净一点，快一点</p>
+</div>
+
+<form class="search" id="sf" action="https://www.baidu.com/s" method="get">
+  <input id="q" name="wd" placeholder="搜索或输入网址" autocomplete="off">
+  <button type="submit">前往</button>
+</form>
+<div class="tip">输入网址直接打开 · 输入其他内容用百度搜索</div>
+
+<div class="grid">
+  <a class="site" href="https://www.bilibili.com">
+    <span class="ic" style="background:linear-gradient(135deg,#FB7299,#D14C73)">B</span>
+    <span class="nm">哔哩哔哩</span>
+  </a>
+  <a class="site" href="https://github.com">
+    <span class="ic" style="background:linear-gradient(135deg,#3A3F4A,#22262E)">G</span>
+    <span class="nm">GitHub</span>
+  </a>
+  <a class="site" href="https://www.mcmod.cn">
+    <span class="ic" style="background:linear-gradient(135deg,#5CB85C,#3E8A3E)">M</span>
+    <span class="nm">MC百科</span>
+  </a>
+  <a class="site" href="https://fcl-team.github.io">
+    <span class="ic" style="background:linear-gradient(135deg,#4A86FF,#8A5BFF)">F</span>
+    <span class="nm">FCL</span>
+  </a>
+  <a class="site" href="https://www.zhihu.com">
+    <span class="ic" style="background:linear-gradient(135deg,#0F88EB,#0B6FC0)">知</span>
+    <span class="nm">知乎</span>
+  </a>
+  <a class="site" href="https://www.baidu.com">
+    <span class="ic" style="background:linear-gradient(135deg,#3385FF,#2968C8)">百</span>
+    <span class="nm">百度</span>
+  </a>
+  <a class="site" href="https://space.bilibili.com">
+    <span class="ic" style="background:linear-gradient(135deg,#FF7A45,#D0552A)">个</span>
+    <span class="nm">我的空间</span>
+  </a>
+  <a class="site" href="https://mc.163.com">
+    <span class="ic" style="background:linear-gradient(135deg,#8A6D3B,#5E4A26)">网</span>
+    <span class="nm">我的世界</span>
+  </a>
+</div>
+
+<div class="foot">
+  轻浏览 v1.0 · 只有网络权限<br>
+  不记录、不上报、不推送
+</div>
+
+<script>
+(function(){
+var sf=document.getElementById('sf'), q=document.getElementById('q');
+sf.addEventListener('submit',function(e){
+  var v=q.value.trim();
+  if(!v){ e.preventDefault(); return; }
+  // 像网址就直接开
+  if(/^[a-zA-Z0-9][a-zA-Z0-9\-]*(\.[a-zA-Z0-9\-]+)+(\/.*)?$/.test(v)){
+    e.preventDefault();
+    location.href = 'https://' + v;
+  }
+});
+q.addEventListener('focus',function(){ q.select(); });
+})();
+</script>
+</body>
+</html>
